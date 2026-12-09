@@ -22,11 +22,16 @@ MAX_ITEMS = 5                                  # max news lines per message
 WINDOW_HOURS = 24                              # news window (previous 9am -> 9am)
 
 AI_FEEDS = [
-    "https://techcrunch.com/category/artificial-intelligence/feed/",
-    "https://venturebeat.com/category/ai/feed/",
-    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
-    "https://www.technologyreview.com/feed/",
-    "https://feeds.arstechnica.com/arstechnica/technology-lab",
+    # Official / close-to-official sources first (so they are never cut by the item cap)
+    "https://github.com/anthropics/claude-code/releases.atom",      # Claude Code releases
+    "https://github.com/google-gemini/gemini-cli/releases.atom",    # Gemini CLI releases
+    "https://blog.google/products/gemini/rss/",                     # Google Gemini blog
+    "https://blog.google/technology/ai/rss/",                       # Google AI blog
+    # Searches (last day only) for feature updates and official tutorials
+    "https://news.google.com/rss/search?q=Claude+Anthropic+new+feature+OR+update+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen",
+    "https://news.google.com/rss/search?q=Gemini+Google+new+feature+OR+update+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen",
+    "https://news.google.com/rss/search?q=Anthropic+Claude+tutorial+OR+guide+OR+course+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen",
+    "https://news.google.com/rss/search?q=Google+Gemini+tutorial+OR+guide+OR+course+when%3A1d&hl=en-US&gl=US&ceid=US%3Aen",
 ]
 SECURITY_FEEDS = [
     "https://feeds.feedburner.com/TheHackersNews",
@@ -70,9 +75,14 @@ Rules:
 - If nothing is truly significant, reply with exactly: NONE"""
 
 RULES = {
-    "AI": "Significant = major model or product launches, big funding rounds or acquisitions, "
-          "regulation or government action, notable research breakthroughs. "
-          "Ignore minor feature tweaks, opinion pieces, tutorials and listicles.",
+    "AI": "ONLY two things count, and both must be about Claude (Anthropic: Claude app, Claude Code, "
+          "API) or Gemini (Google: Gemini app, Gemini CLI, API, AI Studio): "
+          "(1) feature updates, including SMALL tweaks, changes, new options, limits or pricing changes; "
+          "(2) a tutorial, guide, course or video published OFFICIALLY by Anthropic or Google "
+          "(say it is a tutorial and give the link). "
+          "Ignore everything else: other AI companies and models, funding, opinion, rumors, "
+          "third-party or unofficial tutorials, and generic AI news. "
+          "Write each item as 'Claude: ...' or 'Gemini: ...'.",
     "Cybersecurity": "Significant = actively exploited vulnerabilities, major breaches, ransomware "
                      "against large organizations, critical advisories, major developments in "
                      "encryption or cryptography. Ignore vendor marketing and minor patches.",
